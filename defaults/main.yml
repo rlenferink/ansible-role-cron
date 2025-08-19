@@ -1,0 +1,28 @@
+---
+
+# Cron jobs that will be created
+cron_jobs: []
+#  - name: some-backup
+#    state: present
+#    job: /some/file.sh
+#    user: podman
+#    group: podman
+#    schedule:
+#      month: "*"
+#      day: "*"
+#      hour: "*"
+#      minute: "*"
+#      special_time: ""
+#      weekday: "*"
+#    output_directories:       # Optional
+#      - /some/output/path
+#    extra_files:
+#      - path: /some/file.sh
+#        mode: "0755"
+#        content: |
+#          #!/bin/bash
+#
+#          cd /some/output/path
+#          rm -rf *.tar.gz
+#
+#          tar cfzv /some/output/path/data.tar.gz /some/important/data/

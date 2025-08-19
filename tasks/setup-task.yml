@@ -1,0 +1,41 @@
+---
+
+- name: "({{ _task.name }}) Ensure destination directories exist"
+  ansible.builtin.file:
+    name: "{{ _directory.path | default(_directory) }}"
+    state: directory
+    owner: "{{ _directory.owner | default(_task_user) }}"
+    group: "{{ _directory.group | default(_task_group) }}"
+    mode: "0755"
+  vars:
+    _task_user: "{{ _task.user | default(ansible_user) }}"
+    _task_group: "{{ _task.group | default(ansible_user) }}"
+  loop: "{{ _task.output_directories | default([]) }}"
+  loop_control:
+    loop_var: _directory
+
+- name: "({{ _task.name }}) Ensure extra files exist"
+  ansible.builtin.template:
+    src: "file.j2"
+    dest: "{{ _extra_file.path }}"
+    owner: "{{ _extra_file.owner | default(_task_user) }}"
+    group: "{{ _extra_file.group | default(_task_group) }}"
+    mode: "{{ _extra_file.mode | default('0644') }}"
+  vars:
+    _task_user: "{{ _task.user | default(ansible_user) }}"
+    _task_group: "{{ _task.group | default(ansible_user) }}"
+  loop: "{{ _task.extra_files | default([]) }}"
+  loop_control:
+    loop_var: _extra_file
+
+- name: "({{ _task.name }}) Ensure cron job is created"
+  ansible.builtin.cron:
+    name: "{{ _task.name }}"
+    state: "{{ _task.state }}"
+    job: "{{ _task.job }}"
+    month: "{{ _task.schedule.month | default(omit) }}"
+    day: "{{ _task.schedule.day | default(omit) }}"
+    hour: "{{ _task.schedule.hour | default(omit) }}"
+    minute: "{{ _task.schedule.minute | default(omit) }}"
+    special_time: "{{ _task.schedule.special_time | default(omit) }}"
+    user: "{{ _task.user | default(ansible_user) }}"

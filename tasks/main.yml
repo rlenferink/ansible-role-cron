@@ -1,0 +1,8 @@
+---
+
+- name: Ensure cron job is created
+  ansible.builtin.include_tasks: setup-task.yml
+  loop: "{{ _cron_jobs }}"
+  loop_control:
+    label: "{{ _task.name }}"
+    loop_var: _task

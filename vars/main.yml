@@ -1,0 +1,3 @@
+---
+
+_cron_jobs: "{{ lookup('community.general.merge_variables', '__cron_jobs', initial_value=cron_jobs, pattern_type='suffix') }}"
