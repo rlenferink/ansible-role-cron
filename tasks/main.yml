@@ -4,5 +4,5 @@
   ansible.builtin.include_tasks: setup-task.yml
   loop: "{{ _cron_jobs }}"
   loop_control:
-    label: "{{ _task.name }}"
-    loop_var: _task
+    label: "{{ _cron_job.name }}"
+    loop_var: _cron_job

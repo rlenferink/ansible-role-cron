@@ -1,6 +1,6 @@
 ---
 
-- name: "({{ _task.name }}) Ensure destination directories exist"
+- name: "({{ _cron_job.name }}) Ensure destination directories exist"
   ansible.builtin.file:
     name: "{{ _directory.path | default(_directory) }}"
     state: directory
@@ -8,13 +8,13 @@
     group: "{{ _directory.group | default(_task_group) }}"
     mode: "0755"
   vars:
-    _task_user: "{{ _task.user | default(ansible_user) }}"
-    _task_group: "{{ _task.group | default(ansible_user) }}"
-  loop: "{{ _task.output_directories | default([]) }}"
+    _task_user: "{{ _cron_job.user | default(ansible_user) }}"
+    _task_group: "{{ _cron_job.group | default(ansible_user) }}"
+  loop: "{{ _cron_job.output_directories | default([]) }}"
   loop_control:
     loop_var: _directory
 
-- name: "({{ _task.name }}) Ensure extra files exist"
+- name: "({{ _cron_job.name }}) Ensure extra files exist"
   ansible.builtin.template:
     src: "file.j2"
     dest: "{{ _extra_file.path }}"
@@ -22,20 +22,20 @@
     group: "{{ _extra_file.group | default(_task_group) }}"
     mode: "{{ _extra_file.mode | default('0644') }}"
   vars:
-    _task_user: "{{ _task.user | default(ansible_user) }}"
-    _task_group: "{{ _task.group | default(ansible_user) }}"
-  loop: "{{ _task.extra_files | default([]) }}"
+    _task_user: "{{ _cron_job.user | default(ansible_user) }}"
+    _task_group: "{{ _cron_job.group | default(ansible_user) }}"
+  loop: "{{ _cron_job.extra_files | default([]) }}"
   loop_control:
     loop_var: _extra_file
 
-- name: "({{ _task.name }}) Ensure cron job is created"
+- name: "({{ _cron_job.name }}) Ensure cron job is created"
   ansible.builtin.cron:
-    name: "{{ _task.name }}"
-    state: "{{ _task.state }}"
-    job: "{{ _task.job }}"
-    month: "{{ _task.schedule.month | default(omit) }}"
-    day: "{{ _task.schedule.day | default(omit) }}"
-    hour: "{{ _task.schedule.hour | default(omit) }}"
-    minute: "{{ _task.schedule.minute | default(omit) }}"
-    special_time: "{{ _task.schedule.special_time | default(omit) }}"
-    user: "{{ _task.user | default(ansible_user) }}"
+    name: "{{ _cron_job.name }}"
+    state: "{{ _cron_job.state }}"
+    job: "{{ _cron_job.job }}"
+    month: "{{ _cron_job.schedule.month | default(omit) }}"
+    day: "{{ _cron_job.schedule.day | default(omit) }}"
+    hour: "{{ _cron_job.schedule.hour | default(omit) }}"
+    minute: "{{ _cron_job.schedule.minute | default(omit) }}"
+    special_time: "{{ _cron_job.schedule.special_time | default(omit) }}"
+    user: "{{ _cron_job.user | default(ansible_user) }}"
